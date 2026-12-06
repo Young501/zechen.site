@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -20,16 +20,45 @@ type CardCarouselProps = {
 export default function CardCarousel({ title, items }: CardCarouselProps) {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
+  useEffect(() => {
+    const container = scrollContainerRef.current;
+    if (!container) return;
+
+    const scrollWithWheel = (event: WheelEvent) => {
+      const { deltaMode, deltaX, deltaY, ctrlKey, shiftKey, cancelable } = event;
+      if (!cancelable || ctrlKey || shiftKey || Math.abs(deltaX) >= Math.abs(deltaY)) {
+        return;
+      }
+
+      const { scrollLeft, scrollWidth, clientWidth } = container;
+      const maxScrollLeft = scrollWidth - clientWidth;
+      const atEdge = deltaY > 0 ? scrollLeft >= maxScrollLeft - 1 : scrollLeft <= 0;
+      if (maxScrollLeft <= 1 || atEdge) return;
+
+      event.preventDefault();
+      // A small wheel step would snap straight back to the current card.
+      container.style.scrollSnapType = "none";
+      let pixels = deltaY;
+      if (deltaMode === WheelEvent.DOM_DELTA_LINE) pixels *= 16;
+      if (deltaMode === WheelEvent.DOM_DELTA_PAGE) pixels *= clientWidth;
+      container.scrollLeft += pixels;
+    };
+
+    container.addEventListener("wheel", scrollWithWheel, { passive: false });
+    return () => container.removeEventListener("wheel", scrollWithWheel);
+  }, []);
+
   const scroll = (direction: "left" | "right") => {
     const container = scrollContainerRef.current;
     if (!container) {
       return;
     }
 
+    container.style.removeProperty("scroll-snap-type");
     const distance = Math.max(320, container.clientWidth * 0.72);
     container.scrollBy({
       left: direction === "left" ? -distance : distance,
-      behavior: "smooth",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
     });
   };
 
@@ -70,6 +99,7 @@ export default function CardCarousel({ title, items }: CardCarouselProps) {
       <motion.div
         ref={scrollContainerRef}
         className="scrollbar-hide flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 pr-2"
+        onTouchStart={(event) => event.currentTarget.style.removeProperty("scroll-snap-type")}
         initial="hidden"
         animate="visible"
         variants={{
@@ -94,7 +124,7 @@ export default function CardCarousel({ title, items }: CardCarouselProps) {
             whileHover={{ y: -3 }}
             transition={{ type: "spring", stiffness: 190, damping: 18 }}
           >
-            <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+            <div className="mb-3 flex flex-col gap-2">
               <div>
                 <h3 className="text-lg font-semibold leading-snug text-white">
                   {item.title}

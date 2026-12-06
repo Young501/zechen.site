@@ -45,6 +45,23 @@ body {
   display: none;
 }
 
+.recommendation-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  color: white;
+  transition: background-color 180ms, border-color 180ms;
+}
+
+.recommendation-control:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(165, 243, 252, 0.5); }
+.recommendation-control:focus-visible { outline: 2px solid #a5f3fc; outline-offset: 3px; }
+.mobile-nav-surface { background: rgba(7, 15, 26, 0.97); }
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

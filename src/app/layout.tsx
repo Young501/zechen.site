@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Overpass, Old_Standard_TT, Overpass_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
 import { ThemeProvider } from "../components/Home/theme-provider";
@@ -7,26 +7,26 @@ import Navbar from "../components/Home/Navbar";
 import Footer from "../components/Home/Footer";
 import TopologyWrap from "../components/Home/TopologyWrap";
 
-const sans = Overpass({
-  subsets: ["latin"],
+const sans = localFont({
+  src: "./fonts/overpass-latin.woff2",
   variable: "--font-sans",
 });
 
-const serif = Old_Standard_TT({
-  subsets: ["latin"],
+const serif = localFont({
+  src: "./fonts/old-standard-latin.woff2",
   weight: "400",
   variable: "--font-serif",
 });
 
-const mono = Overpass_Mono({
-  subsets: ["latin"],
+const mono = localFont({
+  src: "./fonts/overpass-mono-latin.woff2",
   variable: "--font-mono",
 });
 
 export const metadata: Metadata = {
   title: "Zechen Yang | Young",
   description:
-    "AI-focused full-stack developer in Melbourne, building learning systems, CRM tools, and workflow automation.",
+    "Melbourne-based IT postgraduate with experience in full-stack development, AI, testing, automation, and cloud deployment.",
   keywords:
     "Zechen Yang, Young, full-stack developer, artificial intelligence, Next.js, React, Python, University of Melbourne, UNSW",
   icons: {

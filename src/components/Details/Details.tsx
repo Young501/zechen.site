@@ -11,6 +11,7 @@ import {
   UserRound,
   UsersRound,
   X,
+  Quote,
 } from "lucide-react";
 import PersonalInfo from "./PersonalInfo";
 import Education from "./Education";
@@ -19,6 +20,7 @@ import ProjectExp from "./ProjectExp";
 import Capability from "./Capability";
 import AdditionalExp from "./AdditionalExp";
 import Award from "./Award";
+import Recommendations from "./Recommendations";
 
 const items = [
   {
@@ -45,9 +47,16 @@ const items = [
   {
     type: "projectExperience",
     label: "Projects",
-    summary: "UntappedMe, Fanzi platform, traffic sign recognition",
+    summary: "UntappedMe, Fanzi application suite, traffic sign recognition",
     icon: FolderKanban,
     component: <ProjectExp />,
+  },
+  {
+    type: "recommendations",
+    label: "Recommendations",
+    summary: "References from Untapped Talent and Shanghai Fanci",
+    icon: Quote,
+    component: <Recommendations />,
   },
   {
     type: "capability",

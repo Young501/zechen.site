@@ -6,7 +6,9 @@ const TopologyWrap = ({ children }: { children: React.ReactNode }) => {
   const vantaRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let vantaEffect: { destroy: () => void } | null = null;
+    let disposed = false;
     let resizeTimeout: ReturnType<typeof setTimeout> | null = null;
     const p5 = require("p5");
 
@@ -17,7 +19,7 @@ const TopologyWrap = ({ children }: { children: React.ReactNode }) => {
 
       import("vanta/dist/vanta.topology.min")
         .then((VANTA) => {
-          if (vantaRef.current) {
+          if (vantaRef.current && !disposed) {
             vantaEffect = VANTA.default({
               el: vantaRef.current,
               p5,
@@ -47,6 +49,7 @@ const TopologyWrap = ({ children }: { children: React.ReactNode }) => {
     window.addEventListener("resize", handleResize);
 
     return () => {
+      disposed = true;
       if (resizeTimeout) {
         clearTimeout(resizeTimeout);
       }

@@ -6,13 +6,17 @@ import { ArrowRight, FileDown, MapPin } from "lucide-react";
 import { motion } from "framer-motion";
 import Identity from "./Identity";
 import AnimText from "../typing/AnimText";
+import { recommendationData } from "../Details/recommendationData";
 
 const highlights = [
-  "Software Developer Intern at Untapped Talent, building Next.js, React, TypeScript, Firebase, and LLM-powered guidance flows.",
-  "Full-Stack Developer for Fanci, automating Excel, PDF, CRM, and batch document workflows with Python and Pandas.",
-  "Master of Information Technology student in Artificial Intelligence at the University of Melbourne.",
-  "Academic Tutor teaching machine learning and data structures to university-level students.",
-  "Oracle-certified in MySQL implementation, MySQL 8.0 database administration, and MySQL HeatWave implementation.",
+  {
+    summary: "Software development experience at Untapped Talent, building full-stack features and AI-enabled learning experiences.",
+    recommendation: recommendationData.untappedTalent,
+  },
+  {
+    summary: "Built business portals and CRM systems at Fanci, reducing repetitive manual work by over 80% with Python automation.",
+    recommendation: recommendationData.fanci,
+  },
 ];
 
 const Main = () => {
@@ -69,8 +73,8 @@ const Main = () => {
         transition={{ duration: 0.35, delay: 0.22 }}
       >
         I build AI-enabled web products and workflow automation systems, with a
-        practical mix of Next.js, React, TypeScript, Firebase, Python, Pandas,
-        and deep-learning tools.
+        practical mix of Next.js, React, TypeScript, Firebase, Python,
+        and cloud deployment tools.
       </motion.p>
 
       <motion.ul
@@ -85,16 +89,22 @@ const Main = () => {
           },
         }}
       >
-        {highlights.map((item) => (
+        {highlights.map(({ summary, recommendation }) => (
           <motion.li
-            key={item}
+            key={summary}
             className="border-l border-cyan-200/35 pl-4"
             variants={{
               hidden: { opacity: 0, x: -8 },
               visible: { opacity: 1, x: 0 },
             }}
           >
-            {item}
+            {summary}
+            <p className="mt-1 text-sm leading-5 text-cyan-100/90">
+              <q>{recommendation.excerpt}</q>{" "}
+              <span className="whitespace-nowrap text-slate-400">
+                <span aria-hidden="true">&middot;</span>{" "}{recommendation.name}
+              </span>
+            </p>
           </motion.li>
         ))}
       </motion.ul>

@@ -3,24 +3,23 @@ import CardCarousel, { type DetailCard } from "./CardCarousel";
 const experiences: DetailCard[] = [
   {
     title: "Full-Stack Developer",
-    period: "Nov 2024 - Present",
+    period: "Feb 2025 - Jul 2026",
     organization: "Shanghai Fanci Enterprise Management Consulting Co. Ltd",
     description: [
-      "Develop Python-based batch folder and file management tools that automate Excel-related workflows and reduce repetitive handling time by over 80%.",
-      "Build document recognition and processing workflows using Python, regular expressions, and Pandas to extract and transform Excel data efficiently.",
-      "Contribute to a custom web-based CRM system that supports internal business process digitisation and improves operational efficiency.",
+      "Developed Python scripts and batch-processing tools to automate Excel processing, file organisation, document conversion, and printing workflows, reducing repetitive manual work by over 80%.",
+      "Built and maintained the company website and member portal, operations management portal, and internal CRM system for customer access, resource management, financial tracking, customer statistics, and document archiving.",
+      "Deployed and maintained the systems on Alibaba Cloud ECS using Ubuntu, Node.js, PM2, Nginx, and Let's Encrypt HTTPS, with source code managed through Git and GitHub.",
     ],
-    tags: ["Python", "Pandas", "Excel", "CRM", "PDF automation"],
+    tags: ["Python", "Next.js", "CRM", "Alibaba Cloud ECS", "Nginx"],
   },
   {
     title: "Software Developer Intern",
     period: "Jan 2026 - Apr 2026",
     organization: "Untapped Talent",
     description: [
-      "Designed and delivered full-stack features for UntappedMe and a game-based team enablement system using Next.js, React, TypeScript, and Firebase.",
-      "Built and integrated an LLM-powered chat system covering backend orchestration, knowledge retrieval, and structured response flows.",
-      "Developed backend APIs and data pipelines with Next.js route handlers and Firebase services, including Firestore, Authentication, and Storage.",
-      "Translated stakeholder requirements into technical solutions and supported continuous deployment through Vercel and Git workflows.",
+      "Delivered full-stack features across Untapped Talent's digital products using Next.js, React, TypeScript, Tailwind CSS, and Firebase, contributing to customer-facing and internal platform development.",
+      "Developed and integrated AI-enabled functionality, including conversational workflows, backend APIs, data handling, and supporting services for interactive learning and self-awareness experiences.",
+      "Worked with product and technical stakeholders to translate requirements into production-ready features, troubleshoot issues, and support iterative delivery through Git, GitHub, and Vercel deployment workflows.",
     ],
     tags: ["Next.js", "React", "TypeScript", "Firebase", "LLM"],
   },

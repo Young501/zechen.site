@@ -2,7 +2,7 @@ import CardCarousel, { type DetailCard } from "./CardCarousel";
 
 const experiences: DetailCard[] = [
   {
-    title: "Academic Tutor",
+    title: "Academic Tutor (Machine Learning & Data Structures)",
     period: "May 2025 - Present",
     organization: "CPU Education",
     description: [
@@ -22,7 +22,7 @@ const experiences: DetailCard[] = [
     tags: ["Governance", "Student voice", "Academic standards"],
   },
   {
-    title: "UNSW CSE Stureps Member",
+    title: "UNSW CSE Stureps Member (Student Representative)",
     period: "Jul 2023 - Jul 2024",
     organization: "UNSW Computer Science and Engineering",
     description: [

@@ -34,7 +34,7 @@ const info = [
   },
   {
     label: "Current focus",
-    value: "AI-enabled products, full-stack systems, and workflow automation",
+    value: "Full-stack development, AI, testing, automation, and data processing",
     icon: BrainCircuit,
   },
 ];
@@ -57,8 +57,10 @@ export default function PersonalInfo() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.28, delay: 0.08 }}
       >
-        Melbourne-based AI and full-stack developer with experience in LLM chat
-        systems, Firebase-backed products, CRM platforms, and Python automation.
+        Melbourne-based IT postgraduate with hands-on experience in full-stack
+        development, AI, testing, automation, and data processing. A curious and
+        dependable team member who enjoys learning new technologies and working
+        with stakeholders to deliver meaningful outcomes.
       </motion.p>
 
       <motion.div
